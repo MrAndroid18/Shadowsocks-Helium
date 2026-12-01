@@ -19,9 +19,9 @@ A simple macOS shell script that:
 ## Installation
 
 ### 1. Install shadowsocks-libev
-bash
+```bash
 brew install shadowsocks-libev
-
+```
 This gives you the `ss-local` command, which creates a local SOCKS5 tunnel from the Shadowmere config.
 
 ### 2. Install Helium Browser
@@ -29,20 +29,20 @@ This gives you the `ss-local` command, which creates a local SOCKS5 tunnel from 
 Download the `.dmg` from [heliumbrowser.app](https://heliumbrowser.app) and extract it using 7zip. Then, drag it to your user Applications folder (/Users/r2d2/Applications).
 
 If you installed it elsewhere, set the `HELIUM_PATH` environment variable:
-bash
+```bash
 export HELIUM_PATH="/path/to/Helium.app/Contents/MacOS/Helium"
-
+```
 ### 3. Download the script
-bash
+```bash
 curl -O https://raw.githubusercontent.com/MrAndroid18/shadowsocks-helium/main/shadowsocks_helium.sh
 chmod +x shadowsocks_helium.sh
-
+```
 ## Usage
 
 ### List available proxies
-bash
+```bash
 ./shadowsocks_helium.sh
-
+```
 This fetches and displays the currently active proxies from Shadowmere:
 ID Location IP Port
 229044 Paris, France 185.xxx.xxx.xxx 443
@@ -52,9 +52,9 @@ ID Location IP Port
 Total active: 142 proxies
 
 ### Launch Helium through a specific proxy
-bash
+```bash
 ./shadowsocks_helium.sh 229044
-
+```
 - Fetches the Shadowsocks config for proxy ID `229044`
 - Resolves the server hostname and checks that the port is reachable
 - Starts `ss-local` on `127.0.0.1:18899` (default local port)
@@ -62,9 +62,9 @@ bash
 - Opens Helium Browser with a dedicated profile and the SOCKS5 proxy configured
 
 ### Use a custom local port
-bash
+```bash
 ./shadowsocks_helium.sh 229044 19999
-
+```
 Useful if port `18899` is already in use on your system.
 
 ### Cleanup
